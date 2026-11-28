@@ -116,99 +116,80 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
 
             </div>
 
-            <!-- TINGKAT 3: SEKRETARIS UMUM (SEKUM) -->
-            <?php if (!empty($structure['sekum'])): ?>
-                <?php $sekum = $structure['sekum']; ?>
-                <div class="dept-division-card">
-                    <div class="dept-division-header">
-                        <div class="dept-division-title-group">
-                            <span class="dept-division-badge">SEKUM</span>
-                            <h3><?= htmlspecialchars($sekum['title']) ?></h3>
-                        </div>
-                    </div>
+            <!-- TINGKAT 3 & 4: SEKRETARIS UMUM (SEKUM) & BENDAHARA UMUM (BENDUM) -->
+            <?php
+            $divisions = array_filter([
+                !empty($structure['sekum']) ? ['key' => 'sekum', 'label' => 'Sekretaris Umum', 'data' => $structure['sekum']] : null,
+                !empty($structure['bendum']) ? ['key' => 'bendum', 'label' => 'Bendahara Umum', 'data' => $structure['bendum']] : null,
+            ]);
+            ?>
+            <?php if (!empty($divisions)): ?>
+                <div class="dept-divisions-grid">
+                    <?php foreach ($divisions as $div): ?>
+                        <?php $divData = $div['data']; ?>
+                        <article class="dept-division-card" data-dept-tabs>
+                            <h3 class="dept-division-header"><?= htmlspecialchars($divData['title']) ?></h3>
 
-                    <div class="dept-division-grid">
-                        <!-- Kolom Visual (2 Foto: Cover Sekum & Formasi Anggota Sekum) -->
-                        <div class="dept-division-visual-col">
-                            <div class="dept-poster-box">
-                                <img src="<?= htmlspecialchars($sekum['cover']) ?>" alt="Foto Bersama Sekretaris Umum" loading="lazy">
-                                <span class="dept-poster-caption">Dokumentasi Sekretaris Umum</span>
-                            </div>
-                            <div class="dept-poster-box">
-                                <img src="<?= htmlspecialchars($sekum['members_photo']) ?>" alt="Formasi Anggota Sekretaris Umum" loading="lazy">
-                                <span class="dept-poster-caption">Formasi Anggota Sekretaris Umum</span>
-                            </div>
-                        </div>
-
-                        <!-- Kolom Personalia UI Rapi -->
-                        <div class="dept-division-people-col">
-                            <h4 class="dept-people-headline">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                                Susunan Anggota Sekretaris Umum
-                            </h4>
-
-                            <?php foreach ($sekum['members'] as $idx => $m): ?>
-                                <div class="dept-person-chip">
-                                    <div class="dept-person-avatar">
-                                        <?= ($idx + 1) ?>
-                                    </div>
-                                    <div class="dept-person-info">
-                                        <h4><?= htmlspecialchars($m['name']) ?></h4>
-                                        <p class="dept-person-pos"><?= htmlspecialchars($m['position']) ?></p>
-                                        <p class="dept-person-major"><?= htmlspecialchars($m['major']) ?></p>
-                                    </div>
+                            <div class="dept-visual-panels">
+                                <div
+                                    class="dept-visual-panel"
+                                    role="tabpanel"
+                                    id="<?= $div['key'] ?>-panel-cover"
+                                    aria-labelledby="<?= $div['key'] ?>-tab-cover"
+                                    tabindex="0">
+                                    <figure class="dept-poster-frame">
+                                        <img src="<?= htmlspecialchars($divData['cover']) ?>" alt="Poster Sampul <?= htmlspecialchars($div['label']) ?>" loading="lazy">
+                                    </figure>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <!-- TINGKAT 4: BENDAHARA UMUM (BENDUM) -->
-            <?php if (!empty($structure['bendum'])): ?>
-                <?php $bendum = $structure['bendum']; ?>
-                <div class="dept-division-card">
-                    <div class="dept-division-header">
-                        <div class="dept-division-title-group">
-                            <span class="dept-division-badge">BENDUM</span>
-                            <h3><?= htmlspecialchars($bendum['title']) ?></h3>
-                        </div>
-                    </div>
-
-                    <div class="dept-division-grid">
-                        <!-- Kolom Visual (2 Foto: Cover Bendum & Formasi Anggota Bendum) -->
-                        <div class="dept-division-visual-col">
-                            <div class="dept-poster-box">
-                                <img src="<?= htmlspecialchars($bendum['cover']) ?>" alt="Foto Bersama Bendahara Umum" loading="lazy">
-                                <span class="dept-poster-caption">Dokumentasi Bendahara Umum</span>
-                            </div>
-                            <div class="dept-poster-box">
-                                <img src="<?= htmlspecialchars($bendum['members_photo']) ?>" alt="Formasi Anggota Bendahara Umum" loading="lazy">
-                                <span class="dept-poster-caption">Formasi Anggota Bendahara Umum</span>
-                            </div>
-                        </div>
-
-                        <!-- Kolom Personalia UI Rapi -->
-                        <div class="dept-division-people-col">
-                            <h4 class="dept-people-headline">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                                Susunan Anggota Bendahara Umum
-                            </h4>
-
-                            <?php foreach ($bendum['members'] as $idx => $m): ?>
-                                <div class="dept-person-chip">
-                                    <div class="dept-person-avatar">
-                                        <?= ($idx + 1) ?>
-                                    </div>
-                                    <div class="dept-person-info">
-                                        <h4><?= htmlspecialchars($m['name']) ?></h4>
-                                        <p class="dept-person-pos"><?= htmlspecialchars($m['position']) ?></p>
-                                        <p class="dept-person-major"><?= htmlspecialchars($m['major']) ?></p>
-                                    </div>
+                                <div
+                                    class="dept-visual-panel"
+                                    role="tabpanel"
+                                    id="<?= $div['key'] ?>-panel-members"
+                                    aria-labelledby="<?= $div['key'] ?>-tab-members"
+                                    hidden="until-found">
+                                    <figure class="dept-poster-frame">
+                                        <img src="<?= htmlspecialchars($divData['members_photo']) ?>" alt="Poster Formasi Anggota <?= htmlspecialchars($div['label']) ?>" loading="lazy">
+                                    </figure>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
+                            </div>
+
+                            <div class="dept-tablist" role="tablist" aria-label="Tampilan poster <?= htmlspecialchars($div['label']) ?>">
+                                <button
+                                    type="button"
+                                    class="dept-tab-btn"
+                                    role="tab"
+                                    id="<?= $div['key'] ?>-tab-cover"
+                                    aria-selected="true"
+                                    tabindex="0">Sampul</button>
+                                <button
+                                    type="button"
+                                    class="dept-tab-btn"
+                                    role="tab"
+                                    id="<?= $div['key'] ?>-tab-members"
+                                    aria-selected="false"
+                                    tabindex="-1">Formasi</button>
+                            </div>
+
+                            <div class="dept-editorial-col">
+                                <h4 class="dept-editorial-heading">Susunan Anggota</h4>
+                                <ol class="dept-editorial-list">
+                                    <?php foreach ($divData['members'] as $idx => $m): ?>
+                                        <li class="dept-editorial-item">
+                                            <span class="dept-editorial-index"><?= str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) ?></span>
+                                            <div class="dept-editorial-info">
+                                                <p class="dept-editorial-name"><?= htmlspecialchars($m['name']) ?></p>
+                                                <p class="dept-editorial-meta">
+                                                    <span class="dept-editorial-pos"><?= htmlspecialchars($m['position']) ?></span>
+                                                    <span class="dept-editorial-sep" aria-hidden="true">•</span>
+                                                    <span class="dept-editorial-major"><?= htmlspecialchars($m['major']) ?></span>
+                                                </p>
+                                            </div>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ol>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
                 </div>
             <?php endif; ?>
 

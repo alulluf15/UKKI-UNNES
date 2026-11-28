@@ -247,4 +247,66 @@ document.addEventListener('DOMContentLoaded', function(){
             });
         }
     });
+
+    // =========================================================================
+    // 6. Accessible Division Poster Tabs (Sekum & Bendum)
+    // =========================================================================
+    document.querySelectorAll('[data-dept-tabs]').forEach(function(container) {
+        const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+        if (!tabs.length || !panels.length) return;
+
+        function activateTab(targetTab, moveFocus) {
+            tabs.forEach(function(tab) {
+                const isSelected = tab === targetTab;
+                tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+            });
+
+            panels.forEach(function(panel) {
+                const isMatch = panel.getAttribute('aria-labelledby') === targetTab.id;
+                if (isMatch) {
+                    panel.removeAttribute('hidden');
+                    panel.setAttribute('tabindex', '0');
+                } else {
+                    panel.hidden = 'until-found';
+                    panel.removeAttribute('tabindex');
+                }
+            });
+
+            targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            if (moveFocus) {
+                targetTab.focus();
+            }
+        }
+
+        tabs.forEach(function(tab, index) {
+            tab.addEventListener('click', function() {
+                activateTab(tab, false);
+            });
+
+            tab.addEventListener('keydown', function(e) {
+                let nextIndex = null;
+                if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+                else if (e.key === 'Home') nextIndex = 0;
+                else if (e.key === 'End') nextIndex = tabs.length - 1;
+
+                if (nextIndex !== null) {
+                    e.preventDefault();
+                    activateTab(tabs[nextIndex], true);
+                }
+            });
+        });
+
+        container.addEventListener('beforematch', function(e) {
+            const matchedPanel = e.target.closest('[role="tabpanel"]');
+            if (!matchedPanel) return;
+            const labelId = matchedPanel.getAttribute('aria-labelledby');
+            const matchingTab = tabs.find(function(tab) { return tab.id === labelId; });
+            if (matchingTab) {
+                activateTab(matchingTab, false);
+            }
+        });
+    });
 });
