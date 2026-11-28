@@ -74,18 +74,20 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                     <!-- WAMAS'UL -->
                     <?php if (!empty($structure['wamasul'])): ?>
                         <?php $wamasul = $structure['wamasul']; ?>
-                        <div class="dept-leader-card tier-wamasul">
-                            <div class="dept-leader-img-box">
-                                <img src="<?= htmlspecialchars($wamasul['photo']) ?>" alt="<?= htmlspecialchars($wamasul['name']) ?>" loading="lazy">
-                            </div>
-                            <div class="dept-leader-content">
-                                <span class="dept-leader-role-badge role-badge-wamasul"><?= htmlspecialchars($wamasul['title']) ?></span>
-                                <h3 class="dept-leader-name"><?= htmlspecialchars($wamasul['name']) ?></h3>
-                                <p class="dept-leader-major">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                                    <?= htmlspecialchars($wamasul['major']) ?>
-                                </p>
-                                <p style="font-size:12.5px;color:var(--mut);margin-top:6px;"><?= htmlspecialchars($wamasul['role']) ?></p>
+                        <div class="dept-tree-node">
+                            <div class="dept-leader-card tier-wamasul">
+                                <div class="dept-leader-img-box">
+                                    <img src="<?= htmlspecialchars($wamasul['photo']) ?>" alt="<?= htmlspecialchars($wamasul['name']) ?>" loading="lazy">
+                                </div>
+                                <div class="dept-leader-content">
+                                    <span class="dept-leader-role-badge role-badge-wamasul"><?= htmlspecialchars($wamasul['title']) ?></span>
+                                    <h3 class="dept-leader-name"><?= htmlspecialchars($wamasul['name']) ?></h3>
+                                    <p class="dept-leader-major">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                                        <?= htmlspecialchars($wamasul['major']) ?>
+                                    </p>
+                                    <p style="font-size:12.5px;color:var(--mut);margin-top:6px;"><?= htmlspecialchars($wamasul['role']) ?></p>
+                                </div>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -93,18 +95,20 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                     <!-- KORWAT -->
                     <?php if (!empty($structure['korwat'])): ?>
                         <?php $korwat = $structure['korwat']; ?>
-                        <div class="dept-leader-card tier-korwat">
-                            <div class="dept-leader-img-box">
-                                <img src="<?= htmlspecialchars($korwat['photo']) ?>" alt="<?= htmlspecialchars($korwat['name']) ?>" loading="lazy">
-                            </div>
-                            <div class="dept-leader-content">
-                                <span class="dept-leader-role-badge role-badge-korwat"><?= htmlspecialchars($korwat['title']) ?></span>
-                                <h3 class="dept-leader-name"><?= htmlspecialchars($korwat['name']) ?></h3>
-                                <p class="dept-leader-major">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                                    <?= htmlspecialchars($korwat['major']) ?>
-                                </p>
-                                <p style="font-size:12.5px;color:var(--mut);margin-top:6px;"><?= htmlspecialchars($korwat['role']) ?></p>
+                        <div class="dept-tree-node">
+                            <div class="dept-leader-card tier-korwat">
+                                <div class="dept-leader-img-box">
+                                    <img src="<?= htmlspecialchars($korwat['photo']) ?>" alt="<?= htmlspecialchars($korwat['name']) ?>" loading="lazy">
+                                </div>
+                                <div class="dept-leader-content">
+                                    <span class="dept-leader-role-badge role-badge-korwat"><?= htmlspecialchars($korwat['title']) ?></span>
+                                    <h3 class="dept-leader-name"><?= htmlspecialchars($korwat['name']) ?></h3>
+                                    <p class="dept-leader-major">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                                        <?= htmlspecialchars($korwat['major']) ?>
+                                    </p>
+                                    <p style="font-size:12.5px;color:var(--mut);margin-top:6px;"><?= htmlspecialchars($korwat['role']) ?></p>
+                                </div>
                             </div>
                         </div>
                     <?php endif; ?>

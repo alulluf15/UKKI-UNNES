@@ -2349,27 +2349,98 @@ dialog.dns-dialog::backdrop {
 
 /* Organogram Hierarchy Tree */
 .dept-organogram-tree {
+    --tree-line: rgba(0, 121, 107, 0.38);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+    gap: 48px;
     margin-bottom: 50px;
     position: relative;
 }
+:root[data-theme="dark"] .dept-organogram-tree {
+    --tree-line: rgba(52, 211, 153, 0.42);
+}
 .dept-tree-tier-masul {
-    max-width: 380px;
-    width: 100%;
+    max-inline-size: 380px;
+    inline-size: 100%;
+    position: relative;
+}
+.dept-tree-tier-masul::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    inline-size: 2px;
+    block-size: 24px;
+    background: var(--tree-line);
+    pointer-events: none;
 }
 .dept-tree-tier-deputies {
     display: grid;
-    grid-template-columns: repeat(2, minmax(280px, 380px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
-    justify-content: center;
-    width: 100%;
+    max-inline-size: 788px;
+    inline-size: 100%;
+    margin-inline: auto;
+    position: relative;
+}
+.dept-tree-tier-deputies::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -24px;
+    inset-inline: calc(25% - 8px);
+    block-size: 24px;
+    border-block-start: 2px solid var(--tree-line);
+    border-inline-start: 2px solid var(--tree-line);
+    border-inline-end: 2px solid var(--tree-line);
+    border-start-start-radius: 12px;
+    border-start-end-radius: 12px;
+    pointer-events: none;
+}
+.dept-tree-tier-deputies::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -28px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 50%;
+    background: var(--pri);
+    border: 2px solid var(--bg);
+    pointer-events: none;
+}
+.dept-tree-node {
+    min-inline-size: 0;
+    position: relative;
 }
 @media (max-width: 680px) {
+    .dept-organogram-tree {
+        gap: 32px;
+    }
+    .dept-tree-tier-masul::after {
+        block-size: 32px;
+    }
     .dept-tree-tier-deputies {
         grid-template-columns: 1fr;
+        max-inline-size: 380px;
+        gap: 32px;
+    }
+    .dept-tree-tier-deputies::before,
+    .dept-tree-tier-deputies::after {
+        display: none;
+    }
+    .dept-tree-node + .dept-tree-node::before {
+        content: "";
+        position: absolute;
+        inset-block-end: 100%;
+        inset-inline-start: 50%;
+        transform: translateX(-50%);
+        inline-size: 2px;
+        block-size: 32px;
+        background: var(--tree-line);
+        pointer-events: none;
     }
 }
 .dept-leader-card {
