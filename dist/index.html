@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beranda - UKKI UNNES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header>
+    <div class="wrap nav">
+        <!-- Brand / Logo (Sisi Kiri) -->
+        <div class="header-brand">
+            <a class="logo" href="/beranda" aria-label="UKKI UNNES">
+                <img src="/assets/img/logo.png" alt="Logo UKKI" onerror="this.style.display='none'">
+                <div>
+                    <b>UKKI</b>
+                    <small>UNIT KEGIATAN KEROHANIAN ISLAM</small>
+                </div>
+            </a>
+        </div>
+
+        <!-- Desktop NavigationMenu (Sisi Tengah - Balanced) -->
+        <nav class="nav-menu-root" aria-label="Menu utama">
+            <ul class="nav-menu-list">
+                <!-- Beranda -->
+                <li class="nav-menu-item">
+                    <a href="/beranda" class="nav-link-direct on">Beranda</a>
+                </li>
+
+                <!-- Tentang Kami (Mega Menu) -->
+                <li class="nav-menu-item" data-slot="navigation-menu-item">
+                    <button type="button" class="nav-trigger ">
+                        Tentang Kami
+                        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="nav-popover">
+                        <div class="nav-popover-arrow"></div>
+                        <div class="nav-mega-grid">
+                            <!-- Featured Card -->
+                            <a href="/kabinet" class="nav-featured-card">
+                                <span class="nav-featured-badge">1446/1447 H</span>
+                                <div class="nav-featured-title">Kabinet Segara Langkah</div>
+                                <p class="nav-featured-desc">Satukan Langkah untuk Segarakan Kebaikan di lingkungan kampus UNNES.</p>
+                            </a>
+                            <!-- Rich List -->
+                            <div class="nav-list-group">
+                                <a href="/profil" class="nav-list-item">
+                                    <div class="nav-item-title">Profil UKKI</div>
+                                    <p class="nav-item-desc">Mengenal sejarah, visi, dan misi LDK UNNES.</p>
+                                </a>
+                                <a href="/departemen" class="nav-list-item">
+                                    <div class="nav-item-title">Departemen & Biro</div>
+                                    <p class="nav-item-desc">Sinergi struktur bidang syiar, kaderisasi, & keumatan.</p>
+                                </a>
+                                <a href="/lembaga" class="nav-list-item">
+                                    <div class="nav-item-title">Lembaga Dakwah UNNES</div>
+                                    <p class="nav-item-desc">Jaringan dakwah fakultas & forum masjid.</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Program & Layanan (Grid Menu) -->
+                <li class="nav-menu-item" data-slot="navigation-menu-item">
+                    <button type="button" class="nav-trigger ">
+                        Program & Layanan
+                        <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="nav-popover">
+                        <div class="nav-popover-arrow"></div>
+                        <div class="nav-columns-grid">
+                            <a href="/kegiatan" class="nav-list-item">
+                                <div class="nav-item-title">📅 Kegiatan & Agenda</div>
+                                <p class="nav-item-desc">Kajian rutin, pelatihan, dan event akbar kampus.</p>
+                            </a>
+                            <a href="/store-ukki" class="nav-list-item">
+                                <div class="nav-item-title">🛍️ Store UKKI</div>
+                                <p class="nav-item-desc">Merchandise dakwah & peminjaman inventaris.</p>
+                            </a>
+                            <a href="/donasi" class="nav-list-item">
+                                <div class="nav-item-title">🤝 Donasi Dakwah</div>
+                                <p class="nav-item-desc">Infaq & sedekah operasional dakwah.</p>
+                            </a>
+                            <a href="/informasi" class="nav-list-item">
+                                <div class="nav-item-title">📢 Informasi Maba</div>
+                                <p class="nav-item-desc">Pendataan mahasiswa baru muslim UNNES.</p>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Lainnya -->
+                <li class="nav-menu-item">
+                    <a href="/lainnya" class="nav-link-direct ">Lainnya</a>
+                </li>
+
+                <!-- Admin Status (Hanya tampil jika admin sedang login) -->
+                            </ul>
+        </nav>
+
+        <!-- Action Tools (Sisi Kanan) -->
+        <div class="header-tools">
+            <!-- Prayer Time Dynamic Widget Button -->
+            <button class="pray" id="pr" type="button" aria-haspopup="dialog" title="Klik untuk membuka jadwal shalat">
+                <span class="pray-icon">🕌</span>
+                <span class="pray-info">
+                    <span class="pray-name" id="prayerName">Subuh</span>
+                    <b class="pray-time" id="prayerTime">04:15</b>
+                </span>
+            </button>
+
+            <!-- Mobile Burger Button -->
+            <button class="burger" id="bg" aria-label="Buka menu navigasi">☰</button>
+        </div>
+    </div>
+</header>
+
+<!-- Prayer Schedule Modal Dialog (Direct Child of Body, outside header containing block) -->
+<div class="prayer-modal-overlay" id="prayerModal" role="dialog" aria-modal="true" aria-labelledby="modalPrayerTitle">
+    <div class="prayer-modal-card">
+        <!-- Top Gradient Header -->
+        <div class="prayer-modal-header">
+            <button type="button" class="prayer-modal-close" id="closePrayerModal" aria-label="Tutup modal">✕</button>
+            
+            <!-- Mosque Icon -->
+            <div class="prayer-modal-icon">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C10.5 4 8 6 8 8v12h8V8c0-2-2.5-4-4-6z"/>
+                    <path d="M4 11c-.5 1-1 2-1 3v6h5v-6c0-1-.5-2-1-3a2.5 2.5 0 0 0-3 0z"/>
+                    <path d="M20 11c.5 1 1 2 1 3v6h-5v-6c0-1 .5-2 1-3a2.5 2.5 0 0 1 3 0z"/>
+                    <path d="M10 20v-4a2 2 0 0 1 4 0v4"/>
+                    <circle cx="12" cy="2" r="0.5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Timezone Capsule (● WIB) -->
+            <div class="prayer-timezone-capsule">
+                <span class="timezone-dot"></span>
+                <span>WIB</span>
+            </div>
+
+            <!-- Live Digital Clock -->
+            <div class="prayer-live-clock" id="prayerLiveClock">19 : 39 : 18</div>
+
+            <!-- Title & Region -->
+            <div class="prayer-modal-title" id="modalPrayerTitle">Jadwal Sholat Hari Ini</div>
+            <div class="prayer-modal-date" id="prayerModalDate">Sabtu, 28 Nov 2026</div>
+            <div class="prayer-modal-region">Untuk Wilayah KOTA SEMARANG & Sekitarnya</div>
+        </div>
+
+        <!-- Bottom Prayer Cards -->
+        <div class="prayer-modal-body">
+                            <div class="prayer-card-row is-next" data-name="Subuh">
+                    <div class="prayer-card-left">
+                        <span class="prayer-card-dot"></span>
+                        <span class="prayer-card-name">Subuh</span>
+                    </div>
+                    <div class="prayer-card-right">
+                        <span class="prayer-badge-next">Berikutnya</span>
+                        <span class="prayer-card-time">04:15</span>
+                    </div>
+                </div>
+                            <div class="prayer-card-row " data-name="Dzuhur">
+                    <div class="prayer-card-left">
+                        <span class="prayer-card-dot"></span>
+                        <span class="prayer-card-name">Dzuhur</span>
+                    </div>
+                    <div class="prayer-card-right">
+                        <span class="prayer-badge-next">Berikutnya</span>
+                        <span class="prayer-card-time">11:45</span>
+                    </div>
+                </div>
+                            <div class="prayer-card-row " data-name="Ashar">
+                    <div class="prayer-card-left">
+                        <span class="prayer-card-dot"></span>
+                        <span class="prayer-card-name">Ashar</span>
+                    </div>
+                    <div class="prayer-card-right">
+                        <span class="prayer-badge-next">Berikutnya</span>
+                        <span class="prayer-card-time">15:05</span>
+                    </div>
+                </div>
+                            <div class="prayer-card-row " data-name="Maghrib">
+                    <div class="prayer-card-left">
+                        <span class="prayer-card-dot"></span>
+                        <span class="prayer-card-name">Maghrib</span>
+                    </div>
+                    <div class="prayer-card-right">
+                        <span class="prayer-badge-next">Berikutnya</span>
+                        <span class="prayer-card-time">17:55</span>
+                    </div>
+                </div>
+                            <div class="prayer-card-row " data-name="Isya">
+                    <div class="prayer-card-left">
+                        <span class="prayer-card-dot"></span>
+                        <span class="prayer-card-name">Isya</span>
+                    </div>
+                    <div class="prayer-card-right">
+                        <span class="prayer-badge-next">Berikutnya</span>
+                        <span class="prayer-card-time">19:05</span>
+                    </div>
+                </div>
+                    </div>
+    </div>
+</div>
+
+<!-- Mobile Drawer Navigation (Direct Child of Body, outside header containing block) -->
+<div class="mobile-nav-drawer" id="mobileDrawer">
+    <div class="mobile-nav-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <b style="font-size:18px;font-family:'Poppins';">UKKI UNNES</b>
+            </div>
+            <button id="closeDrawer" style="background:var(--line);border:0;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;">✕</button>
+        </div>
+
+        <div class="mobile-nav-section-title">Menu Utama</div>
+        <a href="/beranda" class="mobile-nav-link on">
+            Beranda
+            <small>Halaman utama website UKKI UNNES</small>
+        </a>
+
+        <div class="mobile-nav-section-title">Tentang Kami</div>
+        <a href="/profil" class="mobile-nav-link ">
+            Profil UKKI
+            <small>Sejarah, visi, dan misi LDK</small>
+        </a>
+        <a href="/kabinet" class="mobile-nav-link ">
+            Kabinet Segara Langkah
+            <small>Struktur kepengurusan periode 1446/1447 H</small>
+        </a>
+        <a href="/departemen" class="mobile-nav-link ">
+            Departemen & Biro
+            <small>Sinergi bidang syiar & kaderisasi</small>
+        </a>
+        <a href="/lembaga" class="mobile-nav-link ">
+            Lembaga Dakwah UNNES
+            <small>Jaringan dakwah fakultas & forum masjid</small>
+        </a>
+
+        <div class="mobile-nav-section-title">Program & Layanan</div>
+        <a href="/kegiatan" class="mobile-nav-link ">
+            📅 Kegiatan & Agenda
+            <small>Agenda dakwah & kajian rutin</small>
+        </a>
+        <a href="/store-ukki" class="mobile-nav-link ">
+            🛍️ Store UKKI
+            <small>Merchandise & peminjaman inventaris</small>
+        </a>
+        <a href="/donasi" class="mobile-nav-link ">
+            🤝 Donasi Dakwah
+            <small>Infaq kebaikan bersama</small>
+        </a>
+        <a href="/informasi" class="mobile-nav-link ">
+            📢 Informasi Maba
+            <small>Pendataan mahasiswa baru muslim</small>
+        </a>
+        <a href="/lainnya" class="mobile-nav-link ">
+            Lainnya & FAQ
+            <small>Kontak & sekretariat</small>
+        </a>
+
+        <div class="mobile-nav-section-title">Pengaturan Tampilan</div>
+        <button class="mobile-theme-toggle" id="mobileThemeToggle" type="button">
+            <span>◐ Ganti Mode Tampilan (Terang / Gelap)</span>
+        </button>
+
+            </div>
+</div>
+<main>
+
+<!-- Hero Section exactly matching Screenshot 149 -->
+<div class="hero">
+    <div class="wrap">
+        <p class="wl" style="font:600 14px 'Playfair Display',serif;color:#f6d65a;letter-spacing:.08em;text-transform:uppercase;">SELAMAT DATANG DI</p>
+        <h1 style="font:700 clamp(42px,7vw,72px) 'Playfair Display',serif;color:#f6d65a;margin:4px 0 2px;">UKKI UNNES</h1>
+        <h2 class="k" style="font:italic 600 clamp(24px,3.5vw,36px) 'Playfair Display',serif;margin-bottom:12px;color:#fff;">KABINET SATU SIMFONI</h2>
+        <h3 class="s" style="font:700 clamp(16px,2vw,22px) 'Poppins',serif;color:#f6d65a;text-transform:uppercase;margin-bottom:18px;">SATUKAN SINERGI SELARASKAN AKSI</h3>
+        <p style="max-width:650px;margin-bottom:12px;font-size:15px;color:#f3fbf7;line-height:1.6;">UKKI UNNES (Unit Kegiatan Kerohanian Islam UNNES) adalah Lembaga Dakwah Kampus tingkat universitas yang berkedudukan di Universitas Negeri Semarang dengan sekretariat di Kompleks Masjid Ulul Albab.</p>
+        <p style="max-width:650px;margin-bottom:20px;font-size:15px;color:#f3fbf7;line-height:1.6;">UKKI UNNES sebagai wadah aktivitas dakwah yang berada di lingkungan kampus Universitas Negeri Semarang yang bertujuan untuk mengupayakan terwujudnya kampus yang religius, ilmiah, dan edukatif.</p>
+            </div>
+</div>
+
+<!-- Section: Kenal Lebih Dekat matching Screenshot 150 -->
+<section class="s">
+    <div class="wrap" style="display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center;">
+        <div style="background:linear-gradient(160deg,#cfd9cf,#8a6b4a 70%);border-radius:24px;aspect-ratio:16/10;display:grid;place-items:center;box-shadow:var(--sh);position:relative;overflow:hidden;">
+            <button onclick="toast('Video profil segera diputar')" style="width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,0.95);color:#00796b;font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,0.2);">▶</button>
+        </div>
+        <div>
+            <h2 class="ttl" style="font-size:32px;margin-bottom:14px;">Kenal lebih dekat dengan UKKI UNNES</h2>
+            <p class="lead" style="font-size:15px;line-height:1.7;margin-bottom:24px;">Platform ini dirancang untuk menyajikan informasi UKKI dengan lebih sederhana, mudah dipindai, dan tetap konsisten dengan tujuan utama organisasi.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button class="btn" onclick="toast('Memutar video profil')" style="background:#00796b;color:#fff;">Tonton Video Profil</button>
+                <a class="btn" href="/kegiatan" style="background:transparent;border:1px solid var(--line);color:var(--ink);">Lihat Kegiatan</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Visi & Misi matching Screenshot 151 -->
+<section class="s" style="padding-top:10px;">
+    <div class="wrap">
+        <h2 class="ttl" style="font-size:32px;margin-bottom:10px;">Visi & Misi UKKI</h2>
+        <p class="lead" style="font-size:15px;margin-bottom:30px;">Menjadi lembaga dakwah kampus UNNES yang inklusif dan berkelanjutan dalam membina mahasiswa muslim serta menggerakkan dakwah yang relevan, tertata, dan berdampak nyata di lingkungan kampus, masyarakat dan bangsa Indonesia.</p>
+        
+        <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:28px;">
+            <div class="card" style="padding:32px;">
+                <h3 style="font-size:24px;margin-bottom:16px;color:var(--ink);">Visi</h3>
+                <p style="color:var(--mut);font-size:14.5px;line-height:1.7;">Menjadi lembaga dakwah kampus UNNES yang inklusif dan berkelanjutan dalam membina mahasiswa muslim serta menggerakkan dakwah yang relevan, tertata, dan berdampak nyata di lingkungan kampus, masyarakat dan bangsa Indonesia.</p>
+            </div>
+            <div class="card" style="padding:32px;">
+                <h3 style="font-size:24px;margin-bottom:20px;color:var(--ink);">Misi</h3>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">1</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Memperkuat pembinaan aktivis dakwah kampus UNNES secara berkelanjutan</span>
+                    </div>
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">2</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Menjaga ukhuwah dan komunikasi internal organisasi</span>
+                    </div>
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">3</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Mewujudkan tata kelola organisasi yang rapi, terstruktur, dan akuntabel</span>
+                    </div>
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">4</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Mewujudkan Lembaga Dakwah Kampus yang mandiri secara finansial guna mendukung keberlangsungan dakwah di UNNES</span>
+                    </div>
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">5</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Mengoptimalkan syiar dakwah dan citra UKKI yang relevan dengan mahasiswa</span>
+                    </div>
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">6</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Meningkatkan dakwah inklusif yang terencana dan terukur untuk memberi manfaat bagi civitas kampus dan masyarakat</span>
+                    </div>
+                    <div style="display:flex;gap:14px;align-items:flex-start;">
+                        <span style="background:#00796b;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;">7</span>
+                        <span style="font-size:14.5px;color:var(--ink);">Mengoptimalkan sinergi lembaga dakwah kampus, civitas akademika, dan pihak terkait agar dakwah kampus berjalan selaras, berkelanjutan, dan berdampak</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Info Kegiatan Terdekat matching Screenshot 152/153 -->
+<section class="s" style="padding-top:10px;">
+    <div class="wrap">
+        <h2 class="ttl" style="font-size:32px;margin-bottom:8px;">Info Kegiatan Terdekat</h2>
+        <p class="lead" style="margin-bottom:30px;">Agenda kegiatan UKKI yang paling dekat untuk memudahkan mahasiswa mengetahui jadwal, lokasi, dan informasi penting sebelum mengikuti acara.</p>
+        
+        <div class="grid3" style="grid-template-columns:repeat(2,1fr);gap:24px;">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                    <div style="background:linear-gradient(135deg,#2f9bff,#6366f1);height:220px;border-radius:16px;position:relative;margin-bottom:18px;display:grid;place-items:center;color:#fff;font-weight:bold;">
+                        <div style="position:absolute;top:16px;left:16px;background:#3b82f6;color:#fff;padding:8px 14px;border-radius:10px;text-align:center;">
+                            <b style="display:block;font-size:20px;line-height:1;">21</b>
+                            <small style="font-size:10px;letter-spacing:1px;">OKT</small>
+                        </div>
+                        <span style="font-size:16px;opacity:0.9;">Poster Media Visit LKBN Antara</span>
+                    </div>
+                    <span style="background:#e0f2fe;color:#0284c7;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;display:inline-block;margin-bottom:8px;">MEDIA 30</span>
+                    <h3 style="font-size:20px;margin-bottom:10px;">Media Visit LKBN Antara</h3>
+                    <p style="color:var(--mut);font-size:14px;margin-bottom:16px;">[ MEDIA VISIT : LDK SYAHID x LKBN ANTARA 📰 ] Assalamu'alaikum Warahmatullahi Wabarakatuh Saatnya mem...</p>
+                </div>
+                <button class="btn" style="background:#6366f1;align-self:flex-start;" onclick="toast('Detail kegiatan')">Lihat Detail →</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                    <div style="background:linear-gradient(135deg,#10b981,#0d4a3a);height:220px;border-radius:16px;position:relative;margin-bottom:18px;display:grid;place-items:center;color:#fff;font-weight:bold;">
+                        <div style="position:absolute;top:16px;left:16px;background:#10b981;color:#fff;padding:8px 14px;border-radius:10px;text-align:center;">
+                            <b style="display:block;font-size:20px;line-height:1;">19</b>
+                            <small style="font-size:10px;letter-spacing:1px;">OKT</small>
+                        </div>
+                        <span style="font-size:16px;opacity:0.9;">Poster Grand Opening KMB</span>
+                    </div>
+                    <span style="background:#d1fae5;color:#059669;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;display:inline-block;margin-bottom:8px;">PABK 30</span>
+                    <h3 style="font-size:20px;margin-bottom:10px;">Grand Opening Kelas Minat Bakat 2026</h3>
+                    <p style="color:var(--mut);font-size:14px;margin-bottom:16px;">L★★☆ GRAND OPENING KELAS MINAT BAKAT (KMB) 2026 ★★┛ Assalamu'alaikum Warahmatullahi Wabarakatuh Giman...</p>
+                </div>
+                <button class="btn" style="background:#10b981;align-self:flex-start;" onclick="toast('Detail kegiatan')">Lihat Detail →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="site-footer">
+    <div class="footer-wrap">
+        <div class="footer-grid">
+            <!-- Brand / Logo / Social -->
+            <div class="footer-col-brand">
+                <a class="footer-brand-logo" href="/beranda" aria-label="UKKI UNNES">
+                    <img src="/assets/img/logo.png" alt="Logo UKKI" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.style.display='none'">
+                    <div>
+                        <b>UKKI</b>
+                        <small>UNIT KEGIATAN KEROHANIAN ISLAM</small>
+                    </div>
+                </a>
+                <p class="footer-brand-desc">
+                    Lembaga Dakwah Kampus UNNES yang inklusif dan berkelanjutan dalam membina mahasiswa serta menggerakkan dakwah yang berdampak nyata. #SedekatSahabat
+                </p>
+                <div class="footer-social-links">
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.791 2.188 8.46 5.996 5.58 2.188H1.408l4.984 6.518-4.723 5.399H3.69l3.646-4.166 3.187 4.166h4.068l-5.196-6.87 4.417-5.047zm-.71 10.707L3.77 3.335h1.2l7.23 9.56z" fill="currentColor"/>
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#footer01-linkedin-clip)">
+                                <path d="M13.633 13.633h-2.37V9.92c0-.885-.017-2.025-1.234-2.025-1.235 0-1.424.965-1.424 1.96v3.778h-2.37V5.998H8.51v1.043h.031a2.5 2.5 0 0 1 2.246-1.233c2.403 0 2.846 1.58 2.846 3.637zM3.56 4.954a1.376 1.376 0 1 1 0-2.751 1.376 1.376 0 0 1 0 2.751m1.185 8.679H2.372V5.998h2.373zM14.815.001H1.18A1.17 1.17 0 0 0 0 1.154v13.691A1.17 1.17 0 0 0 1.18 16h13.635A1.17 1.17 0 0 0 16 14.845V1.153A1.17 1.17 0 0 0 14.815 0" fill="currentColor"/>
+                            </g>
+                            <defs>
+                                <clipPath id="footer01-linkedin-clip">
+                                    <path d="M0 0h16v16H0z"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </a>
+                    <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Dribbble">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#footer01-dribbble-clip)">
+                                <path d="M15.942 4.242C12.683 7.617 8.333 8.7 1.874 9.117m16.25 1.583c-5.517-1.175-10.117.833-13.65 5.267M7.133 2.292c3.642 5 5 7.85 6.667 14.766M18.333 10a8.333 8.333 0 1 1-16.666 0 8.333 8.333 0 0 1 16.666 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <defs>
+                                <clipPath id="footer01-dribbble-clip">
+                                    <path fill="currentColor" d="M0 0h20v20H0z"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#footer01-instagram-clip)">
+                                <path d="M12 2.162c3.204 0 3.584.012 4.849.07 1.17.054 1.805.249 2.228.413.56.218.96.478 1.38.898s.68.82.898 1.38c.164.423.36 1.058.413 2.228.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.053 1.17-.249 1.805-.413 2.228a3.7 3.7 0 0 1-.898 1.38c-.42.42-.82.68-1.38.898-.423.164-1.058.36-2.228.413-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.17-.053-1.805-.249-2.228-.413a3.7 3.7 0 0 1-1.38-.898c-.42-.42-.68-.82-.898-1.38-.164-.423-.36-1.058-.413-2.228-.058-1.265-.07-1.645-.07-4.849s.012-3.584.07-4.849c.054-1.17.249-1.805.413-2.228.218-.56.478-.96.898-1.38s.82-.68 1.38-.898c.423-.164 1.058-.36 2.228-.413 1.265-.058 1.645-.07 4.849-.07M12 0C8.741 0 8.332.014 7.052.072 5.775.131 4.902.333 4.14.63a5.9 5.9 0 0 0-2.126 1.384A5.9 5.9 0 0 0 .63 4.14c-.297.763-.5 1.635-.558 2.912C.014 8.332 0 8.741 0 12s.014 3.668.072 4.948c.059 1.277.261 2.15.558 2.912.307.79.717 1.459 1.384 2.126A5.9 5.9 0 0 0 4.14 23.37c.763.297 1.635.5 2.912.558C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.277-.059 2.15-.261 2.912-.558a5.9 5.9 0 0 0 2.126-1.384 5.9 5.9 0 0 0 1.384-2.126c.297-.763.5-1.635.558-2.912.058-1.28.072-1.689.072-4.948s-.014-3.668-.072-4.948c-.059-1.277-.261-2.15-.558-2.912a5.9 5.9 0 0 0-1.384-2.126A5.9 5.9 0 0 0 19.86.63c-.763-.297-1.635-.5-2.912-.558C15.668.014 15.259 0 12 0m0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m7.846-10.406a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0" fill="currentColor"/>
+                            </g>
+                            <defs>
+                                <clipPath id="footer01-instagram-clip">
+                                    <path fill="currentColor" d="M0 0h24v24H0z"/>
+                                </clipPath>
+                            </defs>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Spacer for large screens -->
+            <div class="footer-col-spacer"></div>
+
+            <!-- Peta Situs / Navigasi -->
+            <div class="footer-col-nav">
+                <p class="footer-col-title">Peta Situs</p>
+                <ul class="footer-link-list">
+                    <li><a href="/beranda">Beranda</a></li>
+                    <li><a href="/profil">Profil UKKI</a></li>
+                    <li><a href="/kabinet">Kabinet Segara Langkah</a></li>
+                    <li><a href="/departemen">Departemen & Biro</a></li>
+                    <li><a href="/kegiatan">Kegiatan & Agenda</a></li>
+                </ul>
+            </div>
+
+            <!-- Program & Layanan -->
+            <div class="footer-col-nav">
+                <p class="footer-col-title">Layanan & Info</p>
+                <ul class="footer-link-list">
+                    <li><a href="/store-ukki">Store UKKI</a></li>
+                    <li><a href="/donasi">Donasi Dakwah</a></li>
+                    <li><a href="/informasi">Informasi Maba</a></li>
+                    <li><a href="/lembaga">Lembaga Dakwah UNNES</a></li>
+                    <li><a href="/lainnya">Lainnya & FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="footer-col-contact">
+                <p class="footer-col-title">Kontak & Sekretariat</p>
+                <ul class="footer-link-list">
+                    <li>
+                        <p class="footer-contact-item">
+                            Kompleks Masjid Ulul Albab UNNES, Sekaran, Kec. Gunungpati, Kota Semarang
+                        </p>
+                    </li>
+                    <li>
+                        <a href="mailto:ukki@unnes.ac.id" class="footer-contact-item">
+                            ukki@unnes.ac.id
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+                            +62 812-3456-7890
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Separator -->
+        <hr class="footer-separator">
+
+        <!-- Bottom Row: Copyright + Theme Switcher -->
+        <div class="footer-bottom-row">
+            <p class="footer-copyright">
+                © 2026 UKKI UNNES. Hak Cipta Dilindungi.
+            </p>
+            <div class="footer-theme-switcher">
+                <button class="footer-theme-btn" id="footerThemeToggle" type="button" aria-label="Ganti mode tampilan">
+                    <span class="theme-btn-icon" id="themeBtnIcon">◐</span>
+                    <span id="themeToggleText">Mode Terang</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
