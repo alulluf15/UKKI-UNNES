@@ -128,7 +128,6 @@ class HomeController extends Controller
                     ],
                     'sekum' => [
                         'title' => "Sekum (Sekretaris Umum)",
-                        'role' => "Tata Kelola Administrasi, Persuratan & Kesekretariatan",
                         'cover' => "/assets/img/departemen/ph-sekum-cover.jpg",
                         'members_photo' => "/assets/img/departemen/ph-sekum-members.jpg",
                         'members' => [
@@ -139,8 +138,6 @@ class HomeController extends Controller
                     ],
                     'bendum' => [
                         'title' => "Bendum (Bendahara Umum)",
-                        'role' => "Pengelolaan Keuangan Transparan & Akuntabel",
-                        'desc' => "Bendahara Umum merupakan bagian dari Pengurus Harian yang bertanggung jawab dalam pengelolaan keuangan UKKI secara transparan dan akuntabel, mulai dari perencanaan anggaran hingga pelaporan guna mendukung keberlangsungan program kerja organisasi.",
                         'cover' => "/assets/img/departemen/ph-bendum-cover.jpg",
                         'members_photo' => "/assets/img/departemen/ph-bendum-members.jpg",
                         'members' => [

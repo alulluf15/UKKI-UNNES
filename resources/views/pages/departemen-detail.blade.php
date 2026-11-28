@@ -43,9 +43,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                  STRUKTUR KEPENGURUSAN URUTAN MAS'UL, WAMAS'UL, KORWAT, SEKUM, BENDUM (PH)
                  ========================================================================= -->
             <div class="dept-section-title-wrap">
-                <span class="dept-section-badge">Bagan Kepemimpinan</span>
                 <h2>Struktur & Formasi Anggota</h2>
-                <p>Urutan kepemimpinan struktural Pengurus Harian UKKI UNNES secara rapi, jelas, dan akuntabel.</p>
             </div>
 
             <div class="dept-organogram-tree">
@@ -123,7 +121,6 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                             <span class="dept-division-badge">SEKUM</span>
                             <h3><?= htmlspecialchars($sekum['title']) ?></h3>
                         </div>
-                        <span style="font-size:13px;color:var(--mut);"><?= htmlspecialchars($sekum['role']) ?></span>
                     </div>
 
                     <div class="dept-division-grid">
@@ -172,14 +169,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                             <span class="dept-division-badge">BENDUM</span>
                             <h3><?= htmlspecialchars($bendum['title']) ?></h3>
                         </div>
-                        <span style="font-size:13px;color:var(--mut);"><?= htmlspecialchars($bendum['role']) ?></span>
                     </div>
-
-                    <?php if (!empty($bendum['desc'])): ?>
-                        <div class="dept-division-narration">
-                            <strong>Amanah & Fungsi:</strong> <?= htmlspecialchars($bendum['desc']) ?>
-                        </div>
-                    <?php endif; ?>
 
                     <div class="dept-division-grid">
                         <!-- Kolom Visual (2 Foto: Cover Bendum & Formasi Anggota Bendum) -->
