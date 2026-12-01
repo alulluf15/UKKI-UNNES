@@ -56,9 +56,9 @@ if (!isset($ldfList) || !isset($ldjList)) {
                         <div class="ld-card-img-wrap">
                             <?php $coverImg = getLembagaImage($ldf['slug']); ?>
                             <?php if ($coverImg): ?>
-                                <img src="<?= $coverImg ?>" 
-                                     alt="Logo <?= htmlspecialchars($ldf['name']) ?>" 
-                                     class="ld-card-img" 
+                                <img src="<?= $coverImg ?>"
+                                     alt="Logo <?= htmlspecialchars($ldf['name']) ?>"
+                                     class="ld-card-img"
                                      loading="lazy">
                             <?php else: ?>
                                 <div class="ld-card-img-placeholder">
@@ -95,9 +95,9 @@ if (!isset($ldfList) || !isset($ldjList)) {
                         <div class="ld-card-img-wrap">
                             <?php $coverImg = getLembagaImage($ldj['slug']); ?>
                             <?php if ($coverImg): ?>
-                                <img src="<?= $coverImg ?>" 
-                                     alt="Logo <?= htmlspecialchars($ldj['name']) ?>" 
-                                     class="ld-card-img" 
+                                <img src="<?= $coverImg ?>"
+                                     alt="Logo <?= htmlspecialchars($ldj['name']) ?>"
+                                     class="ld-card-img"
                                      loading="lazy">
                             <?php else: ?>
                                 <div class="ld-card-img-placeholder">

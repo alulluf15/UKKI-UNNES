@@ -121,39 +121,35 @@
         <h2 class="ttl" style="font-size:32px;margin-bottom:8px;">Info Kegiatan Terdekat</h2>
         <p class="lead" style="margin-bottom:30px;">Agenda kegiatan UKKI yang paling dekat untuk memudahkan mahasiswa mengetahui jadwal, lokasi, dan informasi penting sebelum mengikuti acara.</p>
         
-        <div class="grid3" style="grid-template-columns:repeat(2,1fr);gap:24px;">
-            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-                <div>
-                    <div style="background:linear-gradient(135deg,#2f9bff,#6366f1);height:220px;border-radius:16px;position:relative;margin-bottom:18px;display:grid;place-items:center;color:#fff;font-weight:bold;">
-                        <div style="position:absolute;top:16px;left:16px;background:#3b82f6;color:#fff;padding:8px 14px;border-radius:10px;text-align:center;">
-                            <b style="display:block;font-size:20px;line-height:1;">21</b>
-                            <small style="font-size:10px;letter-spacing:1px;">OKT</small>
+        @if($upcomingEvents->isNotEmpty())
+            <div class="event-card-grid event-home-grid">
+                @foreach($upcomingEvents as $event)
+                    <article class="event-card">
+                        <a class="event-card-poster-link" href="{{ route('kegiatan.detail', $event) }}" aria-label="Lihat detail {{ $event->title }}">
+                            <img class="event-card-poster" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($event->poster_path) }}" alt="Poster {{ $event->title }}" loading="lazy">
+                        </a>
+                        <div class="event-card-content">
+                            <span class="event-department">{{ $event->department }}</span>
+                            <h3><a href="{{ route('kegiatan.detail', $event) }}">{{ $event->title }}</a></h3>
+                            <p class="event-card-meta">
+                                <time datetime="{{ $event->scheduled_at->toIso8601String() }}">{{ $event->scheduled_at->copy()->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d F Y · H:i') }} WIB</time>
+                                <span>{{ $event->location }}</span>
+                            </p>
+                            <p class="event-status">
+                                @if($event->scheduled_at->isBefore(now()->addDays(7)))
+                                    <span role="timer" aria-label="Waktu tersisa sebelum kegiatan dimulai" data-countdown="{{ $event->scheduled_at->toIso8601String() }}">Menghitung waktu kegiatan…</span>
+                                @else
+                                    Akan datang
+                                @endif
+                            </p>
+                            <a class="btn event-card-link" href="{{ route('kegiatan.detail', $event) }}">Lihat detail <span aria-hidden="true">→</span></a>
                         </div>
-                        <span style="font-size:16px;opacity:0.9;">Poster Media Visit LKBN Antara</span>
-                    </div>
-                    <span style="background:#e0f2fe;color:#0284c7;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;display:inline-block;margin-bottom:8px;">MEDIA 30</span>
-                    <h3 style="font-size:20px;margin-bottom:10px;">Media Visit LKBN Antara</h3>
-                    <p style="color:var(--mut);font-size:14px;margin-bottom:16px;">[ MEDIA VISIT : LDK SYAHID x LKBN ANTARA 📰 ] Assalamu'alaikum Warahmatullahi Wabarakatuh Saatnya mem...</p>
-                </div>
-                <button class="btn" style="background:#6366f1;align-self:flex-start;" onclick="toast('Detail kegiatan')">Lihat Detail →</button>
+                    </article>
+                @endforeach
             </div>
-
-            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-                <div>
-                    <div style="background:linear-gradient(135deg,#10b981,#0d4a3a);height:220px;border-radius:16px;position:relative;margin-bottom:18px;display:grid;place-items:center;color:#fff;font-weight:bold;">
-                        <div style="position:absolute;top:16px;left:16px;background:#10b981;color:#fff;padding:8px 14px;border-radius:10px;text-align:center;">
-                            <b style="display:block;font-size:20px;line-height:1;">19</b>
-                            <small style="font-size:10px;letter-spacing:1px;">OKT</small>
-                        </div>
-                        <span style="font-size:16px;opacity:0.9;">Poster Grand Opening KMB</span>
-                    </div>
-                    <span style="background:#d1fae5;color:#059669;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;display:inline-block;margin-bottom:8px;">PABK 30</span>
-                    <h3 style="font-size:20px;margin-bottom:10px;">Grand Opening Kelas Minat Bakat 2026</h3>
-                    <p style="color:var(--mut);font-size:14px;margin-bottom:16px;">L★★☆ GRAND OPENING KELAS MINAT BAKAT (KMB) 2026 ★★┛ Assalamu'alaikum Warahmatullahi Wabarakatuh Giman...</p>
-                </div>
-                <button class="btn" style="background:#10b981;align-self:flex-start;" onclick="toast('Detail kegiatan')">Lihat Detail →</button>
-            </div>
-        </div>
+        @else
+            <p class="event-empty-state">Belum ada agenda terdekat. Silakan kunjungi kembali untuk melihat kegiatan berikutnya.</p>
+        @endif
     </div>
 </section>
 
