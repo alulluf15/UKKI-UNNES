@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\HomeController;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -38,6 +39,28 @@ class ExampleTest extends TestCase
 
         $dashboardResponse = $this->get('/admin/dashboard');
         $dashboardResponse->assertRedirect('/admin/login');
+    }
+
+    public function test_department_covers_and_member_photos_follow_filename_convention(): void
+    {
+        $departments = app(HomeController::class)->getDepartmentsData();
+        $ph = collect($departments)->firstWhere('slug', 'ph');
+        $dna = collect($departments)->firstWhere('slug', 'dna');
+
+        $this->assertContains('/assets/img/departemen/masul-cover-1.jpg', $ph['structure']['masul']['cover_images']);
+        $this->assertContains('/assets/img/departemen/dna-cover-1.jpg', $dna['cover_images']);
+        $this->assertContains('/assets/img/departemen/dna-anggota-1.jpg', array_column($dna['members_images'], 'src'));
+
+        $response = $this->get('/departemen');
+        $response->assertOk()
+            ->assertSee('Pengurus Harian (PH)')
+            ->assertSee("Wamas'ul")
+            ->assertSee('Sampul sebelumnya')
+            ->assertSee('Departemen & Biro');
+
+        $this->get('/departemen/dna')
+            ->assertOk()
+            ->assertSee('/assets/img/departemen/dna-anggota-1.jpg');
     }
 
     public function test_admin_can_login_and_access_dashboard(): void

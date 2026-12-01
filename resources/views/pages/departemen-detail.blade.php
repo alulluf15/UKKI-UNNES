@@ -52,7 +52,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                 <?php if (!empty($structure['masul'])): ?>
                     <?php $masul = $structure['masul']; ?>
                     <div class="dept-tree-tier-masul">
-                        <div class="dept-leader-card tier-masul">
+                        <div class="dept-leader-card tier-masul" id="masul">
                             <div class="dept-leader-img-box">
                                 <img src="<?= htmlspecialchars($masul['photo']) ?>" alt="<?= htmlspecialchars($masul['name']) ?>" loading="lazy">
                             </div>
@@ -74,7 +74,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                     <!-- WAMAS'UL -->
                     <?php if (!empty($structure['wamasul'])): ?>
                         <?php $wamasul = $structure['wamasul']; ?>
-                        <div class="dept-tree-node">
+                        <div class="dept-tree-node" id="wamasul">
                             <div class="dept-leader-card tier-wamasul">
                                 <div class="dept-leader-img-box">
                                     <img src="<?= htmlspecialchars($wamasul['photo']) ?>" alt="<?= htmlspecialchars($wamasul['name']) ?>" loading="lazy">
@@ -95,7 +95,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                     <!-- KORWAT -->
                     <?php if (!empty($structure['korwat'])): ?>
                         <?php $korwat = $structure['korwat']; ?>
-                        <div class="dept-tree-node">
+                        <div class="dept-tree-node" id="korwat">
                             <div class="dept-leader-card tier-korwat">
                                 <div class="dept-leader-img-box">
                                     <img src="<?= htmlspecialchars($korwat['photo']) ?>" alt="<?= htmlspecialchars($korwat['name']) ?>" loading="lazy">
@@ -127,7 +127,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
                 <div class="dept-divisions-grid">
                     <?php foreach ($divisions as $div): ?>
                         <?php $divData = $div['data']; ?>
-                        <article class="dept-division-card" data-dept-tabs>
+                        <article class="dept-division-card" data-dept-tabs id="<?= $div['key'] ?>">
                             <h3 class="dept-division-header"><?= htmlspecialchars($divData['title']) ?></h3>
 
                             <div class="dept-visual-panels">

@@ -90,7 +90,7 @@ class HomeController extends Controller
      */
     public function getDepartmentsData(): array
     {
-        return [
+        $departments = [
             [
                 'id' => 1,
                 'slug' => 'ph',
@@ -110,26 +110,26 @@ class HomeController extends Controller
                         'role' => "Ketua Umum UKKI UNNES",
                         'name' => "Khoirul Anam",
                         'major' => "PPKn 2023",
-                        'photo' => "/assets/img/departemen/ph-masul.jpg",
+                        'photo' => "/assets/img/departemen/masul.jpg",
                     ],
                     'wamasul' => [
                         'title' => "Wamas'ul",
                         'role' => "Wakil Ketua Umum UKKI UNNES",
                         'name' => "Khalid Iswahyudi",
                         'major' => "Kesehatan Masyarakat 2023",
-                        'photo' => "/assets/img/departemen/ph-wamasul.jpg",
+                        'photo' => "/assets/img/departemen/wamasul.jpg",
                     ],
                     'korwat' => [
                         'title' => "Korwat (Koordinator Akhwat)",
                         'role' => "Koordinator Pengurus Putri UKKI UNNES",
                         'name' => "Sumayyah",
                         'major' => "Ekonomi Pembangunan 2023",
-                        'photo' => "/assets/img/departemen/ph-korwat.jpg",
+                        'photo' => "/assets/img/departemen/korwat.jpg",
                     ],
                     'sekum' => [
                         'title' => "Sekum (Sekretaris Umum)",
-                        'cover' => "/assets/img/departemen/ph-sekum-cover.jpg",
-                        'members_photo' => "/assets/img/departemen/ph-sekum-members.jpg",
+                        'cover' => "/assets/img/departemen/sekum-cover-1.jpg",
+                        'members_photo' => "/assets/img/departemen/sekum-anggota-1.jpg",
                         'members' => [
                             ['name' => "Sandy Aulia", 'position' => "Sekretaris Umum 1", 'major' => "Sastra Indonesia 2022"],
                             ['name' => "Fathinatussholihah", 'position' => "Sekretaris Umum 2", 'major' => "Pend. Matematika 2022"],
@@ -138,8 +138,8 @@ class HomeController extends Controller
                     ],
                     'bendum' => [
                         'title' => "Bendum (Bendahara Umum)",
-                        'cover' => "/assets/img/departemen/ph-bendum-cover.jpg",
-                        'members_photo' => "/assets/img/departemen/ph-bendum-members.jpg",
+                        'cover' => "/assets/img/departemen/bendum-cover-1.jpg",
+                        'members_photo' => "/assets/img/departemen/bendum-anggota-1.jpg",
                         'members' => [
                             ['name' => "Khalisa Salsabila", 'position' => "Bendahara Umum 1", 'major' => "Teknologi Pendidikan 2022"],
                             ['name' => "Nisrina Masita", 'position' => "Bendahara Umum 2", 'major' => "Pend. Bahasa Arab 2023"],
@@ -148,13 +148,13 @@ class HomeController extends Controller
                     ],
                 ],
                 'posters' => [
-                    ['title' => "Poster Mas'ul", 'src' => "/assets/img/departemen/ph-masul.jpg", 'caption' => "Khoirul Anam - Mas'ul (PPKn 2023)"],
-                    ['title' => "Poster Wamas'ul", 'src' => "/assets/img/departemen/ph-wamasul.jpg", 'caption' => "Khalid Iswahyudi - Wamas'ul (Kesehatan Masyarakat 2023)"],
-                    ['title' => "Poster Korwat", 'src' => "/assets/img/departemen/ph-korwat.jpg", 'caption' => "Sumayyah - Koordinator Akhwat (Ekonomi Pembangunan 2023)"],
-                    ['title' => "Poster Sekum (Cover)", 'src' => "/assets/img/departemen/ph-sekum-cover.jpg", 'caption' => "Sekretaris Umum - Kabinet Satu Simfoni"],
-                    ['title' => "Poster Formasi Sekum", 'src' => "/assets/img/departemen/ph-sekum-members.jpg", 'caption' => "Sandy Aulia, Fathinatussholihah, Risma Setianingrum"],
-                    ['title' => "Poster Bendum (Cover)", 'src' => "/assets/img/departemen/ph-bendum-cover.jpg", 'caption' => "Bendahara Umum - Kabinet Satu Simfoni"],
-                    ['title' => "Poster Formasi Bendum", 'src' => "/assets/img/departemen/ph-bendum-members.jpg", 'caption' => "Khalisa Salsabila, Nisrina Masita, Rani Alfina"],
+                    ['title' => "Poster Mas'ul", 'src' => "/assets/img/departemen/masul.jpg", 'caption' => "Khoirul Anam - Mas'ul (PPKn 2023)"],
+                    ['title' => "Poster Wamas'ul", 'src' => "/assets/img/departemen/wamasul.jpg", 'caption' => "Khalid Iswahyudi - Wamas'ul (Kesehatan Masyarakat 2023)"],
+                    ['title' => "Poster Korwat", 'src' => "/assets/img/departemen/korwat.jpg", 'caption' => "Sumayyah - Koordinator Akhwat (Ekonomi Pembangunan 2023)"],
+                    ['title' => "Poster Sekum (Cover)", 'src' => "/assets/img/departemen/sekum-cover-1.jpg", 'caption' => "Sekretaris Umum - Kabinet Satu Simfoni"],
+                    ['title' => "Poster Formasi Sekum", 'src' => "/assets/img/departemen/sekum-anggota-1.jpg", 'caption' => "Sandy Aulia, Fathinatussholihah, Risma Setianingrum"],
+                    ['title' => "Poster Bendum (Cover)", 'src' => "/assets/img/departemen/bendum-cover-1.jpg", 'caption' => "Bendahara Umum - Kabinet Satu Simfoni"],
+                    ['title' => "Poster Formasi Bendum", 'src' => "/assets/img/departemen/bendum-anggota-1.jpg", 'caption' => "Khalisa Salsabila, Nisrina Masita, Rani Alfina"],
                 ],
             ],
             [
@@ -548,6 +548,59 @@ class HomeController extends Controller
                 ],
             ],
         ];
+
+        foreach ($departments as &$department) {
+            $department['cover_images'] = $this->getDepartmentImageSet($department['slug'], 'cover');
+
+            $memberImages = $this->getDepartmentImageSet($department['slug'], 'anggota');
+            if ($memberImages !== []) {
+                $departmentName = $department['name'];
+                $department['members_images'] = array_map(
+                    static fn (string $src, int $index): array => [
+                        'src' => $src,
+                        'title' => 'Formasi Anggota ' . $departmentName . ' (Bagian ' . ($index + 1) . ')',
+                    ],
+                    $memberImages,
+                    array_keys($memberImages),
+                );
+            }
+
+            if ($department['slug'] === 'ph') {
+                foreach (['masul', 'wamasul', 'korwat', 'sekum', 'bendum'] as $role) {
+                    $department['structure'][$role]['cover_images'] = $this->getDepartmentImageSet($role, 'cover');
+                }
+            }
+        }
+        unset($department);
+
+        return $departments;
+    }
+
+    /**
+     * Find numbered cover or member images using the shared department filename convention.
+     */
+    private function getDepartmentImageSet(string $slug, string $kind): array
+    {
+        $baseName = "{$slug}-{$kind}";
+        $directory = public_path('assets/img/departemen');
+        $files = glob($directory . DIRECTORY_SEPARATOR . $baseName . '-*');
+        if ($files === false) {
+            return [];
+        }
+
+        $files = array_filter(
+            $files,
+            static fn (string $file): bool => preg_match(
+                '/^' . preg_quote($baseName, '/') . '-\d+\.(?:png|jpe?g|webp|svg)$/i',
+                basename($file),
+            ) === 1,
+        );
+        sort($files, SORT_NATURAL | SORT_FLAG_CASE);
+
+        return array_map(
+            static fn (string $file): string => '/assets/img/departemen/' . basename($file),
+            array_values($files),
+        );
     }
 
     /**
