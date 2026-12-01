@@ -112,8 +112,8 @@
             <button class="pray" id="pr" type="button" aria-haspopup="dialog" title="Klik untuk membuka jadwal shalat">
                 <span class="pray-icon">🕌</span>
                 <span class="pray-info">
-                    <span class="pray-name" id="prayerName">Subuh</span>
-                    <b class="pray-time" id="prayerTime">04:15</b>
+                    <span class="pray-name" id="prayerName">Dzuhur</span>
+                    <b class="pray-time" id="prayerTime">11:45</b>
                 </span>
             </button>
 
@@ -148,17 +148,17 @@
             </div>
 
             <!-- Live Digital Clock -->
-            <div class="prayer-live-clock" id="prayerLiveClock">19 : 39 : 18</div>
+            <div class="prayer-live-clock" id="prayerLiveClock">09 : 46 : 09</div>
 
             <!-- Title & Region -->
             <div class="prayer-modal-title" id="modalPrayerTitle">Jadwal Sholat Hari Ini</div>
-            <div class="prayer-modal-date" id="prayerModalDate">Sabtu, 28 Nov 2026</div>
+            <div class="prayer-modal-date" id="prayerModalDate">Selasa, 1 Des 2026</div>
             <div class="prayer-modal-region">Untuk Wilayah KOTA SEMARANG & Sekitarnya</div>
         </div>
 
         <!-- Bottom Prayer Cards -->
         <div class="prayer-modal-body">
-                            <div class="prayer-card-row is-next" data-name="Subuh">
+                            <div class="prayer-card-row " data-name="Subuh">
                     <div class="prayer-card-left">
                         <span class="prayer-card-dot"></span>
                         <span class="prayer-card-name">Subuh</span>
@@ -168,7 +168,7 @@
                         <span class="prayer-card-time">04:15</span>
                     </div>
                 </div>
-                            <div class="prayer-card-row " data-name="Dzuhur">
+                            <div class="prayer-card-row is-next" data-name="Dzuhur">
                     <div class="prayer-card-left">
                         <span class="prayer-card-dot"></span>
                         <span class="prayer-card-name">Dzuhur</span>
@@ -304,23 +304,20 @@
             </a>
         </div>
 
-                    <!-- Tampilan Bersih untuk Departemen yang Belum Memiliki Unggahan Foto -->
-            <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:56px 24px;text-align:center;max-width:640px;margin:28px auto;box-shadow:var(--sh);">
-                <div style="width:64px;height:64px;border-radius:50%;background:rgba(13, 74, 58, 0.08);display:grid;place-items:center;color:var(--pri);margin:0 auto 16px;">
-                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                        <polyline points="21 15 16 10 5 21"></polyline>
-                    </svg>
-                </div>
-                <h3 style="font:700 20px 'Poppins',sans-serif;color:var(--ink);margin-bottom:8px;">Dokumentasi & Formasi Belum Tersedia</h3>
-                <p style="color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:24px;max-width:440px;margin-left:auto;margin-right:auto;">
-                    Dokumentasi foto dan formasi kepengurusan Departemen Pembinaan saat ini belum diunggah.
-                </p>
-                <a href="/departemen" class="btn" style="background:var(--pri);color:#fff;font-size:13.5px;padding:10px 22px;">
-                    Kembali ke Departemen & Biro
-                </a>
-            </div>
+                    <!-- Foto Anggota Sesuai Permintaan User -->
+            <div class="dept-members-showcase-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;margin-bottom:44px;">
+                                    <div class="dept-poster-card">
+                        <div class="dept-poster-img-link">
+                            <img src="/assets/img/departemen/pembinaan-anggota-1.webp" alt="Formasi Anggota Departemen Pembinaan (Bagian 1)" loading="lazy">
+                        </div>
+                    </div>
+                                    <div class="dept-poster-card">
+                        <div class="dept-poster-img-link">
+                            <img src="/assets/img/departemen/pembinaan-anggota-2.webp" alt="Formasi Anggota Departemen Pembinaan (Bagian 2)" loading="lazy">
+                        </div>
+                    </div>
+                            </div>
+
         
     </div>
 </section>

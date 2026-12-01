@@ -2162,6 +2162,67 @@ dialog.dns-dialog::backdrop {
     align-items: center;
     justify-content: center;
 }
+.dept-cover-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.dept-cover-img[hidden] {
+    display: none;
+}
+.dept-carousel-controls {
+    position: absolute;
+    inset-inline: 12px;
+    inset-block-end: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.dept-carousel-button,
+.dept-carousel-status {
+    min-width: 40px;
+    min-height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    background: rgba(13, 30, 25, 0.78);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.dept-carousel-button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font: 700 25px/1 sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.dept-carousel-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.dept-carousel-button:focus-visible {
+    outline: 2px solid #f6d65a;
+    outline-offset: 2px;
+}
+.dept-carousel-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    min-height: 32px;
+    padding: 0 10px;
+    font: 600 12px/1 'Poppins', sans-serif;
+    pointer-events: none;
+}
+.dept-ph-grid {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
 :root[data-theme="dark"] .dept-cover-wrap {
     background: #13251f;
 }
