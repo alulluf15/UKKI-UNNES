@@ -21,33 +21,51 @@
 <section class="s">
     <div class="wrap home-profile-layout">
         <div>
-            <video
-                id="videoProfil"
-                class="home-profile-video"
-                data-profile-video
-                muted
-                playsinline
-                controls
-                preload="metadata"
-                poster="/assets/img/profil-video-poster.jpg"
-                aria-label="Video profil UKKI UNNES">
-                <source src="/assets/video/profil-ukki.mp4" type="video/mp4">
-                Browser Anda tidak mendukung pemutaran video.
-            </video>
-            <p class="home-profile-video-status" data-profile-video-status aria-live="polite">
-                Video diputar otomatis tanpa suara. Gunakan kontrol untuk mengaktifkan suara atau menjeda.
-            </p>
+            <button type="button" class="home-profile-preview" data-open-profile-video aria-haspopup="dialog" aria-controls="profileVideoDialog" aria-label="Putar video profil UKKI UNNES">
+                <img src="/assets/img/profil-video-poster.jpg" alt="" loading="lazy">
+                <span class="home-profile-play-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                </span>
+            </button>
         </div>
         <div>
             <h2 class="ttl" style="font-size:32px;margin-bottom:14px;">Kenal lebih dekat dengan UKKI UNNES</h2>
             <p class="lead" style="font-size:15px;line-height:1.7;margin-bottom:24px;">Platform ini dirancang untuk menyajikan informasi UKKI dengan lebih sederhana, mudah dipindai, dan tetap konsisten dengan tujuan utama organisasi.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                <a class="btn" href="#videoProfil" style="background:#00796b;color:#fff;">Tonton Video Profil</a>
+                <button type="button" class="btn" data-open-profile-video aria-haspopup="dialog" aria-controls="profileVideoDialog" style="background:#00796b;color:#fff;">Tonton Video Profil</button>
                 <a class="btn" href="/kegiatan" style="background:transparent;border:1px solid var(--line);color:var(--ink);">Lihat Kegiatan</a>
             </div>
         </div>
     </div>
 </section>
+
+<dialog id="profileVideoDialog" class="profile-video-dialog" aria-labelledby="profileVideoTitle">
+    <div class="profile-video-dialog-header">
+        <h2 id="profileVideoTitle">Video Profil UKKI UNNES</h2>
+        <form method="dialog">
+            <button type="submit" class="profile-video-dialog-close" aria-label="Tutup video profil">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+            </button>
+        </form>
+    </div>
+    <div class="profile-video-dialog-body">
+        <video
+            class="home-profile-video"
+            data-profile-video
+            muted
+            playsinline
+            controls
+            preload="none"
+            poster="/assets/img/profil-video-poster.jpg"
+            aria-label="Video profil UKKI UNNES">
+            <source src="/assets/video/profil-ukki.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+        </video>
+        <p class="home-profile-video-status" data-profile-video-status aria-live="polite">
+            Video mulai diputar tanpa suara. Gunakan kontrol untuk mengaktifkan suara atau menjeda.
+        </p>
+    </div>
+</dialog>
 
 <!-- Section: Visi & Misi matching Screenshot 151 -->
 <section class="s" style="padding-top:10px;">
