@@ -9,6 +9,13 @@ function toast(m){
 
 document.addEventListener('DOMContentLoaded', function(){
     const htmlEl = document.documentElement;
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+
+    if ('serviceWorker' in navigator && manifestLink) {
+        navigator.serviceWorker.register(new URL('sw.js', manifestLink.href)).catch(function(error) {
+            console.error('Service worker registration failed:', error);
+        });
+    }
 
     const countdowns = Array.from(document.querySelectorAll('[data-countdown]'));
     if (countdowns.length) {

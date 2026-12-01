@@ -1,0 +1,24 @@
+{
+  "name": "UKKI UNNES",
+  "short_name": "UKKI",
+  "description": "Website resmi Unit Kegiatan Kerohanian Islam Universitas Negeri Semarang.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3fbf7",
+  "theme_color": "#0d4a3a",
+  "icons": [
+    {
+      "src": "assets/img/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

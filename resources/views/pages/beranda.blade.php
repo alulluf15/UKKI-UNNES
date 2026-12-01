@@ -73,12 +73,12 @@
         <h2 class="ttl" style="font-size:32px;margin-bottom:10px;">Visi & Misi UKKI</h2>
         <p class="lead" style="font-size:15px;margin-bottom:30px;">Menjadi lembaga dakwah kampus UNNES yang inklusif dan berkelanjutan dalam membina mahasiswa muslim serta menggerakkan dakwah yang relevan, tertata, dan berdampak nyata di lingkungan kampus, masyarakat dan bangsa Indonesia.</p>
         
-        <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:28px;">
-            <div class="card" style="padding:32px;">
+        <div class="home-vision-mission-grid">
+            <div class="card" style="padding:clamp(18px, 3vw, 32px);">
                 <h3 style="font-size:24px;margin-bottom:16px;color:var(--ink);">Visi</h3>
                 <p style="color:var(--mut);font-size:14.5px;line-height:1.7;">Menjadi lembaga dakwah kampus UNNES yang inklusif dan berkelanjutan dalam membina mahasiswa muslim serta menggerakkan dakwah yang relevan, tertata, dan berdampak nyata di lingkungan kampus, masyarakat dan bangsa Indonesia.</p>
             </div>
-            <div class="card" style="padding:32px;">
+            <div class="card" style="padding:clamp(18px, 3vw, 32px);">
                 <h3 style="font-size:24px;margin-bottom:20px;color:var(--ink);">Misi</h3>
                 <div style="display:flex;flex-direction:column;gap:14px;">
                     <div style="display:flex;gap:14px;align-items:flex-start;">
