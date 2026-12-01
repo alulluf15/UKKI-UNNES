@@ -28,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Prepare project-site paths
+        run: python scripts/prepare-github-pages.py dist "${GITHUB_REPOSITORY#*/}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
