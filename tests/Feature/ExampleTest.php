@@ -41,10 +41,14 @@ class ExampleTest extends TestCase
         $dashboardResponse->assertRedirect('/admin/login');
     }
 
-    public function test_homepage_renders_autoplay_profile_video(): void
+    public function test_homepage_opens_profile_video_in_a_centered_dialog(): void
     {
         $this->get('/')
             ->assertOk()
+            ->assertSee('id="profileVideoDialog"', false)
+            ->assertSee('<dialog', false)
+            ->assertSee('data-open-profile-video', false)
+            ->assertSee('Tonton Video Profil')
             ->assertSee('data-profile-video', false)
             ->assertSee('muted', false)
             ->assertSee('playsinline', false)

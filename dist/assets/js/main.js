@@ -10,31 +10,36 @@ function toast(m){
 document.addEventListener('DOMContentLoaded', function(){
     const htmlEl = document.documentElement;
 
-    const profileVideo = document.querySelector('[data-profile-video]');
-    const profileVideoStatus = document.querySelector('[data-profile-video-status]');
-    if (profileVideo && profileVideoStatus) {
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const pauseForReducedMotion = function() {
-            profileVideo.pause();
-            profileVideoStatus.textContent = 'Autoplay dimatikan sesuai preferensi gerakan perangkat. Tekan putar untuk menonton.';
-        };
+    const profileVideoDialog = document.getElementById('profileVideoDialog');
+    const profileVideo = profileVideoDialog && profileVideoDialog.querySelector('[data-profile-video]');
+    const profileVideoStatus = profileVideoDialog && profileVideoDialog.querySelector('[data-profile-video-status]');
 
-        if (reducedMotion.matches) {
-            pauseForReducedMotion();
-        } else {
-            const playback = profileVideo.play();
-            if (playback && typeof playback.catch === 'function') {
-                playback.catch(function() {
-                    profileVideoStatus.textContent = 'Autoplay tidak diizinkan browser. Tekan tombol putar untuk menonton.';
-                });
-            }
-        }
+    if (profileVideoDialog && profileVideo && profileVideoStatus) {
+        document.querySelectorAll('[data-open-profile-video]').forEach(function(button) {
+            button.addEventListener('click', function() {
+                if (typeof profileVideoDialog.showModal !== 'function') {
+                    profileVideoStatus.textContent = 'Dialog video tidak didukung browser ini. Silakan gunakan browser yang lebih baru.';
+                    return;
+                }
 
-        if (typeof reducedMotion.addEventListener === 'function') {
-            reducedMotion.addEventListener('change', function(event) {
-                if (event.matches) pauseForReducedMotion();
+                profileVideoDialog.showModal();
+                const playback = profileVideo.play();
+                if (playback && typeof playback.catch === 'function') {
+                    playback.catch(function() {
+                        profileVideoStatus.textContent = 'Video tidak dapat diputar otomatis. Tekan tombol putar pada pemutar.';
+                    });
+                }
             });
-        }
+        });
+
+        profileVideoDialog.addEventListener('close', function() {
+            profileVideo.pause();
+            profileVideo.currentTime = 0;
+        });
+
+        profileVideoDialog.addEventListener('click', function(event) {
+            if (event.target === profileVideoDialog) profileVideoDialog.close();
+        });
 
         profileVideo.addEventListener('error', function() {
             profileVideoStatus.textContent = 'Video tidak dapat dimuat. Silakan coba muat ulang halaman.';
