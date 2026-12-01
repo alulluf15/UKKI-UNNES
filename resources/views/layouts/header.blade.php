@@ -10,7 +10,7 @@ $prayerSchedule = \App\Support\PrayerTime::getSchedule();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= isset($pageTitle) ? $pageTitle : 'UKKI UNNES' ?></title>
-<link rel="icon" type="image/svg+xml" href="/assets/img/pojok-light.svg">
+<link rel="icon" type="image/png" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -27,10 +27,6 @@ $prayerSchedule = \App\Support\PrayerTime::getSchedule();
                     data-logo-light="/assets/img/pojok-light.svg"
                     data-logo-dark="/assets/img/pojok-dark.svg"
                     alt="Logo Pojok UKKI UNNES">
-                <div>
-                    <b>UKKI</b>
-                    <small>UNIT KEGIATAN KEROHANIAN ISLAM</small>
-                </div>
             </a>
         </div>
 

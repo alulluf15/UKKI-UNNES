@@ -11,10 +11,6 @@
                         data-logo-light="/assets/img/pojok-light.svg"
                         data-logo-dark="/assets/img/pojok-dark.svg"
                         alt="Logo Pojok UKKI UNNES">
-                    <div>
-                        <b>UKKI</b>
-                        <small>UNIT KEGIATAN KEROHANIAN ISLAM</small>
-                    </div>
                 </a>
                 <p class="footer-brand-desc">
                     Lembaga Dakwah Kampus UNNES yang inklusif dan berkelanjutan dalam membina mahasiswa serta menggerakkan dakwah yang berdampak nyata. #SedekatSahabat

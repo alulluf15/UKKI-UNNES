@@ -57,7 +57,6 @@ header {
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
 }
 
 .logo img {
@@ -65,24 +64,6 @@ header {
     width: auto;
     object-fit: contain;
     flex-shrink: 0;
-}
-
-.logo b {
-    font: 700 20px 'Poppins', sans-serif;
-    letter-spacing: .02em;
-    border-left: 1px solid var(--line);
-    padding-left: 12px;
-    display: block;
-    line-height: 1.1;
-    color: var(--ink);
-}
-
-.logo small {
-    display: block;
-    font: 600 7.5px 'Poppins', sans-serif;
-    color: var(--mut);
-    letter-spacing: .05em;
-    margin-top: 2px;
 }
 
 /* ==========================================================================
@@ -869,7 +850,6 @@ section.s{padding:50px 0}
 .footer-brand-logo {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
 }
 
 .footer-brand-logo img {
@@ -877,22 +857,6 @@ section.s{padding:50px 0}
     width: auto;
     object-fit: contain;
     flex-shrink: 0;
-}
-
-.footer-brand-logo b {
-    font: 700 22px 'Poppins', sans-serif;
-    line-height: 1.1;
-    border-left: 1px solid var(--line);
-    padding-left: 10px;
-    color: var(--ink);
-}
-
-.footer-brand-logo small {
-    display: block;
-    font: 600 8.5px 'Poppins', sans-serif;
-    color: var(--mut);
-    letter-spacing: .05em;
-    margin-top: 2px;
 }
 
 .footer-brand-desc {
@@ -1093,16 +1057,8 @@ section.s{padding:50px 0}
         padding: 0 16px;
     }
 
-    .logo {
-        gap: 0;
-    }
-
     .logo img {
         height: 32px;
-    }
-
-    .logo > div {
-        display: none;
     }
 
     .header-tools {
@@ -1118,21 +1074,10 @@ section.s{padding:50px 0}
         padding: 0 20px;
     }
 
-    .footer-brand-logo {
-        gap: 8px;
-    }
-
     .footer-brand-logo img {
         height: 32px;
     }
 
-    .footer-brand-logo b {
-        font-size: 18px;
-    }
-
-    .footer-brand-logo small {
-        display: none;
-    }
 }
 
 @media(max-width:940px){.burger{display:block}nav{display:none}}
