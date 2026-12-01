@@ -800,7 +800,7 @@ header {
 }
 
 /* Hero Section matching Screenshot 149 */
-.hero{position:relative;display:flex;align-items:center;min-height:clamp(560px, 72dvh, 720px);color:#fff;background:linear-gradient(90deg var(--in-oklab), rgba(13,74,58, 0.85) 25%, rgba(7,48,36, 0.45) 100%), url('/UKKI-UNNES/assets/img/hero-bg.jpg') center 82%/cover no-repeat;background-color:#0d4a3a;overflow:hidden}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(560px, 72dvh, 720px);color:#fff;background:linear-gradient(90deg var(--in-oklab), rgba(13,74,58, 0.85) 25%, rgba(7,48,36, 0.45) 100%), url('/assets/img/hero-bg.jpg') center 82%/cover no-repeat;background-color:#0d4a3a;overflow:hidden}
 .hero .wrap{width:100%;padding-top:72px;padding-bottom:96px;position:relative;z-index:2}
 .home-profile-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center}
 .home-profile-preview{display:grid;place-items:center;position:relative;overflow:hidden;width:100%;aspect-ratio:16/10;padding:0;border:0;border-radius:24px;background:#0c1815;box-shadow:var(--sh);cursor:pointer}
