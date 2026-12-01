@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk Admin - UKKI UNNES</title>
+<link rel="icon" type="image/svg+xml" href="/assets/img/pojok-light.svg">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;">

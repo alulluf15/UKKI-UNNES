@@ -5,7 +5,12 @@
             <!-- Brand / Logo / Social -->
             <div class="footer-col-brand">
                 <a class="footer-brand-logo" href="/beranda" aria-label="UKKI UNNES">
-                    <img src="/assets/img/logo.png" alt="Logo UKKI" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.style.display='none'">
+                    <img
+                        src="/assets/img/pojok-light.svg"
+                        data-theme-logo
+                        data-logo-light="/assets/img/pojok-light.svg"
+                        data-logo-dark="/assets/img/pojok-dark.svg"
+                        alt="Logo Pojok UKKI UNNES">
                     <div>
                         <b>UKKI</b>
                         <small>UNIT KEGIATAN KEROHANIAN ISLAM</small>
