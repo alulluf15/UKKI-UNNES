@@ -10,6 +10,40 @@ function toast(m){
 document.addEventListener('DOMContentLoaded', function(){
     const htmlEl = document.documentElement;
 
+    const countdowns = Array.from(document.querySelectorAll('[data-countdown]'));
+    if (countdowns.length) {
+        let countdownTimer;
+        function updateEventCountdowns() {
+            const now = Date.now();
+            let hasUpcomingEvents = false;
+            countdowns.forEach(function(countdown) {
+                if (!countdown.hasAttribute('data-countdown')) return;
+                const scheduledAt = new Date(countdown.dataset.countdown).getTime();
+                const remaining = scheduledAt - now;
+                if (!Number.isFinite(scheduledAt) || remaining <= 0) {
+                    countdown.textContent = 'Telah berlalu';
+                    countdown.removeAttribute('data-countdown');
+                    return;
+                }
+                hasUpcomingEvents = true;
+
+                const totalSeconds = Math.floor(remaining / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                countdown.textContent = (days ? days + ' hari ' : '')
+                    + String(hours).padStart(2, '0') + ' jam '
+                    + String(minutes).padStart(2, '0') + ' menit '
+                    + String(seconds).padStart(2, '0') + ' detik lagi';
+            });
+            if (!hasUpcomingEvents && countdownTimer) window.clearInterval(countdownTimer);
+            return hasUpcomingEvents;
+        }
+
+        if (updateEventCountdowns()) countdownTimer = window.setInterval(updateEventCountdowns, 1000);
+    }
+
     const profileVideoDialog = document.getElementById('profileVideoDialog');
     const profileVideo = profileVideoDialog && profileVideoDialog.querySelector('[data-profile-video]');
     const profileVideoStatus = profileVideoDialog && profileVideoDialog.querySelector('[data-profile-video-status]');

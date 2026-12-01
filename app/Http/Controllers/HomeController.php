@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Content;
+use App\Models\Event;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -12,6 +13,10 @@ class HomeController extends Controller
         $content = Content::get();
         return view('pages.beranda', [
             'content' => $content,
+            'upcomingEvents' => Event::where('scheduled_at', '>', now())
+                ->orderBy('scheduled_at')
+                ->limit(2)
+                ->get(),
             'pageTitle' => 'Beranda - UKKI UNNES',
             'activePage' => 'beranda'
         ]);
@@ -22,8 +27,23 @@ class HomeController extends Controller
         $kegiatanData = $this->getKegiatanData();
         return view('pages.kegiatan', [
             'kegiatanData' => $kegiatanData,
+            'events' => Event::where('scheduled_at', '>', now())
+                ->orderBy('scheduled_at')
+                ->get()
+                ->concat(Event::where('scheduled_at', '<=', now())
+                    ->orderByDesc('scheduled_at')
+                    ->get()),
             'pageTitle' => 'Kegiatan & Agenda - UKKI UNNES',
             'activePage' => 'kegiatan'
+        ]);
+    }
+
+    public function kegiatanDetail(Event $event): View
+    {
+        return view('pages.kegiatan-detail', [
+            'event' => $event,
+            'pageTitle' => $event->title.' - Kegiatan UKKI UNNES',
+            'activePage' => 'kegiatan',
         ]);
     }
 

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'beranda'])->name('home');
 Route::get('/beranda', [HomeController::class, 'beranda'])->name('beranda');
 Route::get('/kegiatan', [HomeController::class, 'kegiatan'])->name('kegiatan');
+Route::get('/kegiatan/{event}', [HomeController::class, 'kegiatanDetail'])->whereNumber('event')->name('kegiatan.detail');
 Route::get('/berita', [HomeController::class, 'berita'])->name('berita');
 Route::get('/informasi', [HomeController::class, 'informasi'])->name('informasi');
 Route::get('/profil', [HomeController::class, 'profil'])->name('profil');
@@ -37,5 +38,8 @@ Route::prefix('admin')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('admin');
         Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
         Route::post('/update', [AdminController::class, 'update'])->name('admin.update');
+        Route::post('/kegiatan', [AdminController::class, 'storeEvent'])->name('admin.events.store');
+        Route::put('/kegiatan/{event}', [AdminController::class, 'updateEvent'])->name('admin.events.update');
+        Route::delete('/kegiatan/{event}', [AdminController::class, 'destroyEvent'])->name('admin.events.destroy');
     });
 });
