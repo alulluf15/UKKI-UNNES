@@ -195,7 +195,7 @@ $logoSrc = ($dept['slug'] === 'ph') ? '/assets/img/departemen/ph-logo.png' : '/a
 
         <?php elseif (!empty($membersImages)): ?>
             <!-- Foto Anggota Sesuai Permintaan User -->
-            <div class="dept-members-showcase-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;margin-bottom:44px;<?= count($membersImages) === 1 ? 'max-width:480px;margin-left:auto;margin-right:auto;' : '' ?>">
+            <div class="dept-members-showcase-grid" style="<?= count($membersImages) === 1 ? 'max-width:480px;margin-left:auto;margin-right:auto;' : '' ?>">
                 <?php foreach ($membersImages as $img): ?>
                     <div class="dept-poster-card">
                         <div class="dept-poster-img-link">

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk Admin - UKKI UNNES</title>
 <link rel="icon" type="image/png" href="/assets/img/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d4a3a">
+<link rel="apple-touch-icon" href="/assets/img/pwa-192.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;">

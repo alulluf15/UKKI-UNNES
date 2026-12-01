@@ -11,6 +11,11 @@ $prayerSchedule = \App\Support\PrayerTime::getSchedule();
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= isset($pageTitle) ? $pageTitle : 'UKKI UNNES' ?></title>
 <link rel="icon" type="image/png" href="/assets/img/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d4a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UKKI UNNES">
+<link rel="apple-touch-icon" href="/assets/img/pwa-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">

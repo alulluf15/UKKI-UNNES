@@ -67,6 +67,13 @@ if (file_exists($publicDir . DIRECTORY_SEPARATOR . 'robots.txt')) {
     copy($publicDir . DIRECTORY_SEPARATOR . 'robots.txt', $distDir . DIRECTORY_SEPARATOR . 'robots.txt');
 }
 
+foreach (['manifest.webmanifest', 'sw.js', 'offline.html'] as $file) {
+    $source = $publicDir . DIRECTORY_SEPARATOR . $file;
+    if (!is_file($source) || !copy($source, $distDir . DIRECTORY_SEPARATOR . $file)) {
+        throw new RuntimeException("Unable to copy PWA file: {$file}");
+    }
+}
+
 $routes = [
     'index.html'      => fn () => $controller->beranda()->render(),
     'beranda.html'    => fn () => $controller->beranda()->render(),
