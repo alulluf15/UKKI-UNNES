@@ -41,6 +41,17 @@ class ExampleTest extends TestCase
         $dashboardResponse->assertRedirect('/admin/login');
     }
 
+    public function test_homepage_renders_autoplay_profile_video(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-profile-video', false)
+            ->assertSee('muted', false)
+            ->assertSee('playsinline', false)
+            ->assertSee('/assets/video/profil-ukki.mp4', false)
+            ->assertSee('/assets/img/profil-video-poster.jpg', false);
+    }
+
     public function test_department_covers_and_member_photos_follow_filename_convention(): void
     {
         $departments = app(HomeController::class)->getDepartmentsData();

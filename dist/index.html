@@ -148,7 +148,7 @@
             </div>
 
             <!-- Live Digital Clock -->
-            <div class="prayer-live-clock" id="prayerLiveClock">09 : 46 : 07</div>
+            <div class="prayer-live-clock" id="prayerLiveClock">10 : 54 : 24</div>
 
             <!-- Title & Region -->
             <div class="prayer-modal-title" id="modalPrayerTitle">Jadwal Sholat Hari Ini</div>
@@ -291,15 +291,30 @@
 
 <!-- Section: Kenal Lebih Dekat matching Screenshot 150 -->
 <section class="s">
-    <div class="wrap" style="display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center;">
-        <div style="background:linear-gradient(160deg,#cfd9cf,#8a6b4a 70%);border-radius:24px;aspect-ratio:16/10;display:grid;place-items:center;box-shadow:var(--sh);position:relative;overflow:hidden;">
-            <button onclick="toast('Video profil segera diputar')" style="width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,0.95);color:#00796b;font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,0.2);">▶</button>
+    <div class="wrap home-profile-layout">
+        <div>
+            <video
+                id="videoProfil"
+                class="home-profile-video"
+                data-profile-video
+                muted
+                playsinline
+                controls
+                preload="metadata"
+                poster="/assets/img/profil-video-poster.jpg"
+                aria-label="Video profil UKKI UNNES">
+                <source src="/assets/video/profil-ukki.mp4" type="video/mp4">
+                Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <p class="home-profile-video-status" data-profile-video-status aria-live="polite">
+                Video diputar otomatis tanpa suara. Gunakan kontrol untuk mengaktifkan suara atau menjeda.
+            </p>
         </div>
         <div>
             <h2 class="ttl" style="font-size:32px;margin-bottom:14px;">Kenal lebih dekat dengan UKKI UNNES</h2>
             <p class="lead" style="font-size:15px;line-height:1.7;margin-bottom:24px;">Platform ini dirancang untuk menyajikan informasi UKKI dengan lebih sederhana, mudah dipindai, dan tetap konsisten dengan tujuan utama organisasi.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                <button class="btn" onclick="toast('Memutar video profil')" style="background:#00796b;color:#fff;">Tonton Video Profil</button>
+                <a class="btn" href="#videoProfil" style="background:#00796b;color:#fff;">Tonton Video Profil</a>
                 <a class="btn" href="/kegiatan" style="background:transparent;border:1px solid var(--line);color:var(--ink);">Lihat Kegiatan</a>
             </div>
         </div>
