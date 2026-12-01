@@ -10,6 +10,37 @@ function toast(m){
 document.addEventListener('DOMContentLoaded', function(){
     const htmlEl = document.documentElement;
 
+    const profileVideo = document.querySelector('[data-profile-video]');
+    const profileVideoStatus = document.querySelector('[data-profile-video-status]');
+    if (profileVideo && profileVideoStatus) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const pauseForReducedMotion = function() {
+            profileVideo.pause();
+            profileVideoStatus.textContent = 'Autoplay dimatikan sesuai preferensi gerakan perangkat. Tekan putar untuk menonton.';
+        };
+
+        if (reducedMotion.matches) {
+            pauseForReducedMotion();
+        } else {
+            const playback = profileVideo.play();
+            if (playback && typeof playback.catch === 'function') {
+                playback.catch(function() {
+                    profileVideoStatus.textContent = 'Autoplay tidak diizinkan browser. Tekan tombol putar untuk menonton.';
+                });
+            }
+        }
+
+        if (typeof reducedMotion.addEventListener === 'function') {
+            reducedMotion.addEventListener('change', function(event) {
+                if (event.matches) pauseForReducedMotion();
+            });
+        }
+
+        profileVideo.addEventListener('error', function() {
+            profileVideoStatus.textContent = 'Video tidak dapat dimuat. Silakan coba muat ulang halaman.';
+        });
+    }
+
     // =========================================================================
     // 1. Theme Management (Footer & Mobile Drawer Switcher)
     // =========================================================================
