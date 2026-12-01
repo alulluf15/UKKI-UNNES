@@ -24,9 +24,7 @@ class HomeController extends Controller
 
     public function kegiatan(): View
     {
-        $kegiatanData = $this->getKegiatanData();
         return view('pages.kegiatan', [
-            'kegiatanData' => $kegiatanData,
             'events' => Event::where('scheduled_at', '>', now())
                 ->orderBy('scheduled_at')
                 ->get()

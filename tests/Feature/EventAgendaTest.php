@@ -109,7 +109,12 @@ class EventAgendaTest extends TestCase
         $this->get('/kegiatan')
             ->assertOk()
             ->assertSeeInOrder(['Agenda berikutnya', 'Agenda lampau'])
-            ->assertSee('Telah berlalu');
+            ->assertSee('Telah berlalu')
+            ->assertDontSee('Info Kebaikan Bulan April')
+            ->assertDontSee('Info Kebaikan Bulan September')
+            ->assertDontSee('Event Spesial')
+            ->assertDontSee('Publikasi Kegiatan')
+            ->assertDontSee('Lampiran');
 
         $this->get(route('kegiatan.detail', $past))
             ->assertOk()
