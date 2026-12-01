@@ -8,7 +8,7 @@ def prefix_paths(content: str, base_path: str, is_css: bool) -> str:
         pattern = re.compile(r"""url\((?P<quote>["']?)/(?P<path>(?!/)[^)"']*)(?P=quote)\)""")
     else:
         pattern = re.compile(
-            r"""(?P<attribute>\b(?:href|src|action|poster)\s*=\s*)(?P<quote>["'])/(?P<path>(?!/)[^"']*)\2""",
+            r"""(?P<attribute>\b(?:href|src|action|poster|data-logo-light|data-logo-dark)\s*=\s*)(?P<quote>["'])/(?P<path>(?!/)[^"']*)\2""",
             re.IGNORECASE,
         )
 
