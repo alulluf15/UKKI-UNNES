@@ -251,6 +251,25 @@ document.addEventListener('DOMContentLoaded', function(){
     // =========================================================================
     // 6. Accessible Division Poster Tabs (Sekum & Bendum)
     // =========================================================================
+    document.querySelectorAll('[data-cover-carousel]').forEach(function(carousel) {
+        const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
+        const status = carousel.querySelector('[data-slide-status]');
+        if (slides.length < 2 || !status) return;
+
+        let currentIndex = 0;
+        const controls = Array.from(carousel.querySelectorAll('[data-slide-change]'));
+        controls.forEach(function(button) {
+            button.addEventListener('click', function() {
+                const direction = Number(button.getAttribute('data-slide-change'));
+                currentIndex = (currentIndex + direction + slides.length) % slides.length;
+                slides.forEach(function(slide, index) {
+                    slide.hidden = index !== currentIndex;
+                });
+                status.textContent = (currentIndex + 1) + ' dari ' + slides.length;
+            });
+        });
+    });
+
     document.querySelectorAll('[data-dept-tabs]').forEach(function(container) {
         const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
         const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));

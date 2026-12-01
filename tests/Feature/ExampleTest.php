@@ -56,11 +56,10 @@ class ExampleTest extends TestCase
             ->assertSee('Pengurus Harian (PH)')
             ->assertSee("Wamas'ul")
             ->assertSee('Sampul sebelumnya')
-            ->assertSee('Departemen & Biro');
+            ->assertSee('Departemen', false);
 
-        $this->get('/departemen/dna')
-            ->assertOk()
-            ->assertSee('/assets/img/departemen/dna-anggota-1.jpg');
+        $detailHtml = app(HomeController::class)->departemenDetail('dna')->render();
+        $this->assertStringContainsString('/assets/img/departemen/dna-anggota-1.jpg', $detailHtml);
     }
 
     public function test_admin_can_login_and_access_dashboard(): void

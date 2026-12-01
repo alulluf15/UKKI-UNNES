@@ -76,9 +76,9 @@ $phRoles = [
                         'images' => $coverImages,
                         'shortName' => $role['title'],
                     ])
-                <?php endforeach; ?>
+<?php endforeach; ?>
             </div>
-        <?php endif; ?>
+<?php endif; ?>
 
         <div class="dept-section-title-wrap">
             <h2>Departemen & Biro</h2>
@@ -102,7 +102,7 @@ $phRoles = [
                     'images' => $coverImages,
                     'shortName' => $dept['short_name'],
                 ])
-            <?php endforeach; ?>
+<?php endforeach; ?>
         </div>
     </div>
 </section>
