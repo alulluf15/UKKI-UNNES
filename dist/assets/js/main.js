@@ -87,6 +87,10 @@ document.addEventListener('DOMContentLoaded', function(){
         htmlEl.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
 
+        document.querySelectorAll('[data-theme-logo]').forEach(function(logo) {
+            logo.src = theme === 'dark' ? logo.dataset.logoDark : logo.dataset.logoLight;
+        });
+
         const themeText = document.getElementById('themeToggleText');
         const themeIcon = document.getElementById('themeBtnIcon');
 
